@@ -1,58 +1,165 @@
-# Cricket Analytics & Performance Prediction System
+# 🏏 Cricket Analytics & Performance Prediction System
 
-A Flask web application backed by PostgreSQL for managing cricket players and matches, viewing batting reports, and generating a transparent baseline performance estimate.
+A web-based cricket management and analytics application developed using **Python Flask and PostgreSQL**. The system helps manage players, matches, tournaments, team performance, and cricket statistics through an interactive dashboard.
 
-## Requirements
-- Python 3.10+
-- PostgreSQL 13+
+## 🚀 Project Overview
 
-## Setup (Windows)
-1. Install Python and PostgreSQL.
-2. Open pgAdmin or psql and create the database:
-   ```sql
-   CREATE DATABASE cricket_analytics;
-   ```
-3. Select the `cricket_analytics` database and run the contents of `schema.sql`.
-4. Open Command Prompt in this project folder and create a virtual environment:
-   ```bat
-   python -m venv venv
-   venv\Scripts\activate
-   pip install -r requirements.txt
-   ```
-5. Copy `.env.example` to `.env` and enter your PostgreSQL port (5432 by default, some installs use 5433) and password. Set a new `SECRET_KEY` and admin password.
-6. Run:
-   ```bat
-   python app.py
-   ```
-7. Open http://127.0.0.1:5000 and log in using `ADMIN_USER` and `ADMIN_PASSWORD` from `.env` (development defaults: `admin` / `admin123`).
+The Cricket Analytics & Performance Prediction System is designed to organize cricket data and provide useful insights into player and team performance.
 
-## Features
-- Admin login/logout with CSRF protection, safe post-login redirects, secure session-cookie settings, and show/hide password control
-- Dashboard summary cards and top-player report
-- Player CRUD (add, list/search, edit, delete)
-- Dashboard: latest result, KPI cards, top run scorers and wicket takers (bar charts), team form, "how matches are won" donut, and tournament leaders
-- Logout button in the top bar and sidebar
-- Match scorecards: runs, wickets and overs for both teams, batting order, format (T10/T20/ODI), venue. The winner and margin ("won by 4 runs" / "won by 6 wickets" / tie) are calculated automatically
-- Tournaments: create tournaments, attach matches to them (or leave as friendly), filter matches by tournament, and a points table per tournament (win = 2, tie = 1)
-- Tournament squads: add teams and their players inside a tournament (existing players are reused), remove players or teams, and the points table also lists teams with 0 matches
-- Edit and delete for batting and bowling records
-- Match edit, delete and "No result" matches
-- Stats page to add batting and bowling records. Pick an existing player or type a new one, and pick an existing match or create one with any two teams (strike rate calculated automatically)
-- Reports: batting, bowling (every bowler listed, with economy) and team win/loss record
-- Batting statistics report
-- Performance estimate using expected runs and available historical average
+It includes an admin dashboard, player management, match scorecards, tournament management, batting and bowling statistics, reports, and a baseline performance estimation feature.
 
-## Upgrading an existing database
-On startup the app runs `migration.sql` automatically (safe to run many times) to add the new scorecard columns. You can also run `migration.sql` manually in pgAdmin.
+## ✨ Key Features
 
-## Important notes
-- The included sample figures are illustrative academic demo data, not verified live cricket statistics.
-- The prediction page currently uses a transparent baseline calculation, not a trained machine-learning model. A real predictive model requires a larger historical dataset and validation.
-- Change the demo credentials and generate a long random `SECRET_KEY` before any public deployment. Use HTTPS and set `COOKIE_SECURE=true` in production. The app includes CSRF protection for form submissions. Default credentials are for local development only.
+### 🔐 Admin Authentication
+- Admin Login and Logout
+- Protected admin dashboard
+- Secure session handling
+- CSRF protection
 
+### 📊 Dashboard & Analytics
+- Total matches and runs
+- Total wickets
+- Top batting performers
+- Top bowling performers
+- Team performance and form
+- Interactive charts and statistics
 
-## Playing XI and 15-player tournament squads
-For an existing database, run `migration_playing_xi.sql` once in pgAdmin Query Tool.
-When adding/editing a match, enter up to 11 names for each team's Playing XI. Tick
-"Mark these as demo / fake Playing XI" when using sample names. Tournament squads
-accept a maximum of 15 players per team; the interface shows the current squad count.
+### 👤 Player Management
+- Add new players
+- Edit player information
+- Delete players
+- Search and manage player records
+
+### 🏏 Match Management
+- Create and manage matches
+- Match scorecards
+- Batting and bowling records
+- Automatic winner and match-margin calculation
+- Match formats: T10, T20 and ODI
+- Edit and delete matches
+
+### 🏆 Tournament Management
+- Create tournaments
+- Manage tournament teams
+- Add up to 15 players per team
+- Manage Playing XI (up to 11 players per team)
+- Tournament points table
+- Win and tie points calculation
+
+### 📈 Reports & Performance Estimation
+- Batting statistics
+- Bowling statistics
+- Team win/loss reports
+- Player performance estimates
+
+## 🛠️ Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| Python | Backend programming |
+| Flask | Web framework |
+| PostgreSQL | Database |
+| HTML5 | Web structure |
+| CSS3 | Styling |
+| JavaScript | Frontend interaction |
+| SQL | Database queries |
+
+## 💻 Installation & Setup
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/abdullahmunawar856/Cricket-Analytics-Performance-Prediction-System.git
+```
+
+### 2. Open Project Folder
+
+```bash
+cd Cricket-Analytics-Performance-Prediction-System
+```
+
+### 3. Create Virtual Environment
+
+```bash
+python -m venv venv
+```
+
+Activate it on Windows:
+
+```bash
+venv\Scripts\activate
+```
+
+### 4. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 5. Create PostgreSQL Database
+
+Create a database named:
+
+```sql
+CREATE DATABASE cricket_analytics;
+```
+
+Run the `schema.sql` file in pgAdmin Query Tool.
+
+For an existing database, apply the required migration files:
+
+- `migration.sql`
+- `migration_playing_xi.sql`
+
+### 6. Configure Environment Variables
+
+Create a `.env` file in the project folder and configure the database connection, Flask secret key, and admin credentials according to the variables used in `app.py`.
+
+**Important:** Never upload your `.env` file or database password to GitHub.
+
+### 7. Run the Application
+
+```bash
+python app.py
+```
+
+Open your browser and visit:
+
+```text
+http://127.0.0.1:5000
+```
+
+## 🗄️ Database
+
+The project uses PostgreSQL to store and manage:
+
+- Player records
+- Match information
+- Batting statistics
+- Bowling statistics
+- Tournament information
+- Team and Playing XI records
+
+## 📌 Important Note
+
+The performance estimation feature currently uses a baseline calculation based on available historical averages. It is not a trained machine learning model.
+
+The included sample figures are illustrative academic demo data, not verified live cricket statistics.
+
+## 👨‍💻 Developer
+
+**Malik Muhammad Abdullah Bhutta**
+
+Data Science Student  
+The Islamia University of Bahawalpur
+
+## 🎓 Project Type
+
+Academic Database System Project
+
+---
+
+⭐ If you find this project interesting, feel free to explore the repository and its features.
+
+**GitHub Repository:**  
+https://github.com/abdullahmunawar856/Cricket-Analytics-Performance-Prediction-System
