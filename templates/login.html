@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Sign in · Cricket Analytics{% endblock %}
+{% block public_content %}
+<div class="login-wrap"><div class="login-card">
+  <div class="login-logo">🏏</div><span class="eyebrow">CRICKET ANALYTICS LAB</span>
+  <h1>Welcome back</h1><p class="muted">Sign in to manage players, matches and performance reports.</p>
+  {% with messages = get_flashed_messages(with_categories=true) %}{% for category, message in messages %}<div class="alert {{ category }}" role="alert">{{ message }}</div>{% endfor %}{% endwith %}
+  <form method="post" action="{{ url_for('login') }}" class="login-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <input type="hidden" name="next" value="{{ next_url or '' }}">
+    <label for="username">Username</label>
+    <input id="username" name="username" type="text" placeholder="Enter your username" autocomplete="username" autocapitalize="none" spellcheck="false" required autofocus>
+    <label for="password">Password</label>
+    <div class="password-field"><input id="password" name="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+      <button class="password-toggle" type="button" id="togglePassword" aria-label="Show password" aria-pressed="false">Show</button></div>
+    <button class="btn primary full" type="submit">Sign in to dashboard <span aria-hidden="true">→</span></button>
+  </form>
+  <div class="login-foot">🔒 Secure administrator access</div>
+</div><div class="login-caption">ANALYSE. &nbsp; PREDICT. &nbsp; <em>WIN.</em></div></div>
+<script>
+const toggle = document.getElementById('togglePassword');
+const password = document.getElementById('password');
+toggle?.addEventListener('click', () => {
+  const visible = password.type === 'password';
+  password.type = visible ? 'text' : 'password';
+  toggle.textContent = visible ? 'Hide' : 'Show';
+  toggle.setAttribute('aria-label', visible ? 'Hide password' : 'Show password');
+  toggle.setAttribute('aria-pressed', String(visible));
+});
+</script>
+{% endblock %}

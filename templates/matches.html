@@ -1,0 +1,23 @@
+{% extends 'base.html' %}{% block heading %}Match Center{% endblock %}{% block content %}
+<div class="page-intro"><div><span class="eyebrow">FIXTURES & RESULTS</span><h2>Matches</h2><p>Full scorecards with runs, wickets, overs and the winning margin.</p></div><a class="btn primary" href="{{ url_for('match_form') }}">＋ Add match</a></div>
+<form method="get" class="filter-bar"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label>Tournament</label><select name="tournament" onchange="this.form.submit()"><option value="">All matches</option><option value="none" {{ 'selected' if selected == 'none' }}>Friendly (no tournament)</option>{% for t in tournaments %}<option value="{{ t.id }}" {{ 'selected' if selected == t.id|string }}>{{ t.name }}{{ ' ' ~ t.season if t.season }}</option>{% endfor %}</select><noscript><button class="btn light">Filter</button></noscript></form>
+<div class="match-grid">{% for m in matches %}
+<div class="panel match-card">
+  <div class="match-meta"><span>{{ m.match_date }}</span><span class="pill">{{ m.match_format }}</span>{% if m.venue %}<span>📍 {{ m.venue }}</span>{% endif %}{% if m.tournament %}<span class="pill trophy">🏅 {{ m.tournament }}</span>{% endif %}</div>
+  <div class="versus">
+    <div class="team {{ 'team-win' if m.a_win }}"><span class="team-badge">🏏</span><b>{{ m.team_a }}</b>
+      {% if m.a_score %}<span class="score-big">{{ m.a_score }}</span><small>({{ m.a_ov }} ov){% if m.batting_first == m.team_a %} · batted first{% endif %}</small>{% endif %}</div>
+    <span class="vs">VS</span>
+    <div class="team {{ 'team-win' if m.b_win }}"><span class="team-badge">🏏</span><b>{{ m.team_b }}</b>
+      {% if m.b_score %}<span class="score-big">{{ m.b_score }}</span><small>({{ m.b_ov }} ov){% if m.batting_first == m.team_b %} · batted first{% endif %}</small>{% endif %}</div>
+  </div>
+  {% if m.xi %}<div class="xi-preview" style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px">
+    {% for team in [m.team_a, m.team_b] %}<div class="score-card"><b>{{ team }} Playing XI</b>{% set players = m.xi|selectattr('team_name','equalto',team)|list %}
+      <ol style="padding-left:20px;margin:8px 0">{% for p in players %}<li>{{ p.player_name }}</li>{% endfor %}</ol>
+      {% if players and players[0].is_fake %}<small class="muted">Demo / fake XI</small>{% endif %}
+    </div>{% endfor %}
+  </div>{% endif %}
+  <div class="match-result">{% if m.winner %}🏆 {% endif %}{{ m.result or 'Result pending' }}</div>
+  <div class="card-actions"><a class="link" href="{{ url_for('match_form', match_id=m.id) }}">Edit</a>
+    <form method="post" action="{{ url_for('delete_match', match_id=m.id) }}" onsubmit="return confirm('Delete this match?')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="link danger">Delete match</button></form></div>
+</div>{% else %}<div class="panel empty">No matches recorded yet.</div>{% endfor %}</div>{% endblock %}

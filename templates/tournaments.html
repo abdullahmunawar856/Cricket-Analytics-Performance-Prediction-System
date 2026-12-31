@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% block heading %}Tournaments{% endblock %}{% block content %}
+<div class="page-intro"><div><span class="eyebrow">COMPETITIONS</span><h2>Tournaments</h2><p>Group matches into a tournament and see the points table (win = 2 points, tie = 1).</p></div><a class="btn primary" href="{{ url_for('tournament_form') }}">＋ Add tournament</a></div>
+<div class="match-grid">{% for t in tournaments %}
+<div class="panel match-card">
+  <div class="match-meta"><span class="pill">{{ t.season or 'No season' }}</span></div>
+  <h3 style="margin:4px 0">🏅 {{ t.name }}</h3>
+  <div class="match-result">{{ t.teams }} teams · {{ t.players }} players · {{ t.matches }} match{{ '' if t.matches == 1 else 'es' }}</div>
+  <div class="card-actions"><a class="link" href="{{ url_for('tournament_detail', tournament_id=t.id) }}">Open →</a>
+    <span><a class="link" href="{{ url_for('tournament_form', tournament_id=t.id) }}">Edit</a>
+    <form method="post" action="{{ url_for('delete_tournament', tournament_id=t.id) }}" onsubmit="return confirm('Delete this tournament? Its matches will be kept.')"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="link danger">Delete</button></form></span></div>
+</div>{% else %}<div class="panel empty">No tournaments yet. Add one, then pick it when recording a match.</div>{% endfor %}</div>{% endblock %}

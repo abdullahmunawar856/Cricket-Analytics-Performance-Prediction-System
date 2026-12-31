@@ -1,0 +1,58 @@
+{% extends 'base.html' %}{% block heading %}{{ 'Edit Match' if match else 'Record a Match' }}{% endblock %}{% block content %}
+<datalist id="teamNames">{% for n in team_names %}<option value="{{ n }}">{% endfor %}</datalist>
+<div class="form-panel wide"><span class="eyebrow">MATCH DATABASE</span><h2>{{ 'Update match scorecard' if match else 'Add match scorecard' }}</h2>
+<p class="muted">Enter the two scores. The winner and the margin (runs / wickets) are worked out automatically.</p>
+<form method="post" class="stack-form" id="matchForm"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <div class="grid-2"><div><label>Team A</label><input id="team_a" name="team_a" list="teamNames" value="{{ f.get('team_a','') }}" placeholder="e.g. Pakistan" required></div>
+  <div><label>Team B</label><input id="team_b" name="team_b" list="teamNames" value="{{ f.get('team_b','') }}" placeholder="e.g. India" required></div></div>
+  <div class="grid-3"><div><label>Match date</label><input type="date" name="match_date" value="{{ f.get('match_date','') }}"></div>
+  <div><label>Format</label><select id="match_format" name="match_format">{% for name, ov in formats.items() %}<option value="{{ name }}" data-overs="{{ ov }}" {{ 'selected' if f.get('match_format','T20') == name }}>{{ name }} ({{ ov }} overs)</option>{% endfor %}</select></div>
+  <div><label>Venue (optional)</label><input name="venue" value="{{ f.get('venue','') }}" placeholder="e.g. Gaddafi Stadium"></div></div>
+  <div><label>Tournament (optional)</label><select id="tournament_id" name="tournament_id"><option value="">— None (friendly match) —</option>{% for t in tournaments %}<option value="{{ t.id }}" {{ 'selected' if f.get('tournament_id')|string == t.id|string }}>{{ t.name }}{{ ' ' ~ t.season if t.season }}</option>{% endfor %}<option value="new" {{ 'selected' if f.get('tournament_id') == 'new' }}>＋ New tournament…</option></select></div>
+  <div id="newTournament" class="new-box" hidden><div class="grid-2"><div><label>Tournament name</label><input name="new_tournament" value="{{ f.get('new_tournament','') }}" placeholder="e.g. Inter-Department Cup"></div><div><label>Season / year</label><input name="new_season" value="{{ f.get('new_season','') }}" placeholder="e.g. 2026"></div></div></div>
+  <div class="grid-2"><div><label>Match status</label><select id="status" name="status"><option value="completed" {{ 'selected' if f.get('status','completed') != 'no_result' }}>Completed</option><option value="no_result" {{ 'selected' if f.get('status') == 'no_result' }}>No result / abandoned</option></select></div>
+  <div id="firstBox"><label>Who batted first?</label><div class="radio-row"><label class="radio"><input type="radio" name="batting_first" value="A" {{ 'checked' if f.get('batting_first','A') != 'B' }}> <span id="lblA">Team A</span></label><label class="radio"><input type="radio" name="batting_first" value="B" {{ 'checked' if f.get('batting_first') == 'B' }}> <span id="lblB">Team B</span></label></div></div></div>
+  <div id="scoreBox" class="score-grid">
+    <div class="score-card"><h4 id="hdrA">Team A</h4><div class="grid-3"><div><label>Runs</label><input type="number" min="0" max="2000" id="a_runs" name="a_runs" value="{{ f.get('a_runs','') if f.get('a_runs') is not none else '' }}" required></div><div><label>Wickets</label><input type="number" min="0" max="10" id="a_wkts" name="a_wkts" value="{{ f.get('a_wkts','') if f.get('a_wkts') is not none else '' }}" required></div><div><label>Overs</label><input id="a_ov" name="a_ov" value="{{ f.get('a_ov','') }}" placeholder="e.g. 20 or 17.4" required></div></div></div>
+    <div class="score-card"><h4 id="hdrB">Team B</h4><div class="grid-3"><div><label>Runs</label><input type="number" min="0" max="2000" id="b_runs" name="b_runs" value="{{ f.get('b_runs','') if f.get('b_runs') is not none else '' }}" required></div><div><label>Wickets</label><input type="number" min="0" max="10" id="b_wkts" name="b_wkts" value="{{ f.get('b_wkts','') if f.get('b_wkts') is not none else '' }}" required></div><div><label>Overs</label><input id="b_ov" name="b_ov" value="{{ f.get('b_ov','') }}" placeholder="e.g. 20 or 18.4" required></div></div></div>
+  </div>
+  <div class="panel" style="padding:16px;margin-top:14px">
+    <span class="eyebrow">PLAYING XI</span><h3>Choose Playing XI for both teams</h3>
+    <p class="muted">Enter up to 11 names per team, one name per line. You can use real players or demo/fake names.</p>
+    <div class="grid-2">
+      <div><label id="xiLabelA">Team A Playing XI (11 players)</label><textarea name="xi_a" rows="11" placeholder="Player 1&#10;Player 2&#10;Player 3">{{ xi_a }}</textarea></div>
+      <div><label id="xiLabelB">Team B Playing XI (11 players)</label><textarea name="xi_b" rows="11" placeholder="Player 1&#10;Player 2&#10;Player 3">{{ xi_b }}</textarea></div>
+    </div>
+    <label class="radio" style="margin-top:10px"><input type="checkbox" name="xi_fake" value="yes"> Mark these as demo / fake Playing XI</label>
+    <small class="muted">Playing XI is optional. Add 11 names to show a complete line-up.</small>
+  </div>
+  <div class="notice result-preview">Result: <b id="preview">Enter both scores to see the result.</b></div>
+  <div class="form-actions"><a class="btn light" href="{{ url_for('matches') }}">Cancel</a><button class="btn primary">{{ 'Update match' if match else 'Save match' }}</button></div>
+</form></div>
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const num = id => { const v = $(id).value.trim(); return v === '' ? NaN : Number(v); };
+  const plural = (n, w) => n + ' ' + w + (n === 1 ? '' : 's');
+  function calc(){
+    const A = $('team_a').value.trim() || 'Team A', B = $('team_b').value.trim() || 'Team B';
+    $('lblA').textContent = A; $('lblB').textContent = B; $('xiLabelA').textContent = A + ' Playing XI (max 11)'; $('xiLabelB').textContent = B + ' Playing XI (max 11)'; $('hdrA').textContent = A; $('hdrB').textContent = B;
+    const noResult = $('status').value === 'no_result';
+    $('scoreBox').style.display = noResult ? 'none' : ''; $('firstBox').style.display = noResult ? 'none' : '';
+    ['a_runs','a_wkts','a_ov','b_runs','b_wkts','b_ov'].forEach(id => $(id).disabled = noResult);
+    const out = $('preview');
+    if (noResult) { out.textContent = 'No result'; return; }
+    const ar = num('a_runs'), br = num('b_runs'), aw = num('a_wkts'), bw = num('b_wkts');
+    if ([ar, br, aw, bw].some(isNaN)) { out.textContent = 'Enter both scores to see the result.'; return; }
+    if (ar === br) { out.textContent = 'Match tied'; return; }
+    const first = document.querySelector('input[name=batting_first]:checked').value;
+    const aWins = ar > br, winner = aWins ? A : B, winnerFirst = (aWins === (first === 'A'));
+    if (winnerFirst) { out.textContent = winner + ' won by ' + plural(Math.abs(ar - br), 'run'); return; }
+    const chaserWkts = aWins ? aw : bw;
+    out.textContent = chaserWkts >= 10 ? 'Check input: the chasing team cannot win if all out' : winner + ' won by ' + plural(10 - chaserWkts, 'wicket');
+  }
+  document.querySelectorAll('#matchForm input, #matchForm select').forEach(el => { el.addEventListener('input', calc); el.addEventListener('change', calc); });
+  calc();
+})();
+</script>
+<script>(function(){var s=document.getElementById('tournament_id'),b=document.getElementById('newTournament');function sync(){var on=s.value==='new';b.hidden=!on;b.querySelector('input[name=new_tournament]').required=on;}s.addEventListener('change',sync);sync();})();</script>{% endblock %}

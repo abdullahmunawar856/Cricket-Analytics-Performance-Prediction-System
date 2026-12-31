@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Cricket Analytics{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+{% if session.get('admin') %}
+<div class="shell">
+  <aside class="sidebar">
+    <a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-mark">🏏</span><span><b>CRICKET</b><small>ANALYTICS LAB</small></span></a>
+    <div class="nav-label">WORKSPACE</div>
+    <nav>
+      <a class="{{ 'active' if request.endpoint == 'dashboard' else '' }}" href="{{ url_for('dashboard') }}">▦ <span>Dashboard</span></a>
+      <a class="{{ 'active' if request.endpoint in ['players','player_form'] else '' }}" href="{{ url_for('players') }}">♙ <span>Players</span></a>
+      <a class="{{ 'active' if request.endpoint in ['matches','match_form'] else '' }}" href="{{ url_for('matches') }}">🏆 <span>Matches</span></a>
+      <a class="{{ 'active' if request.endpoint in ['tournaments','tournament_form','tournament_detail'] else '' }}" href="{{ url_for('tournaments') }}">🏅 <span>Tournaments</span></a>
+      <a class="{{ 'active' if request.endpoint == 'stats' else '' }}" href="{{ url_for('stats') }}">▥ <span>Stats</span></a>
+      <a class="{{ 'active' if request.endpoint == 'prediction' else '' }}" href="{{ url_for('prediction') }}">⌁ <span>Prediction</span></a>
+      <a class="{{ 'active' if request.endpoint == 'reports' else '' }}" href="{{ url_for('reports') }}">▤ <span>Reports</span></a>
+    </nav>
+    <div class="sidebar-bottom"><div class="mini-stadium">ANALYSE.<br>PREDICT.<br><em>WIN.</em></div><a href="{{ url_for('logout') }}">↪ <span>Logout</span></a></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><h1>{% block heading %}Cricket Analytics{% endblock %}</h1></div><div class="top-user"><span class="season">◷ &nbsp; SEASON 2026</span><span class="avatar">A</span><span>Admin</span><a class="logout-btn" href="{{ url_for('logout') }}">↪ Logout</a></div></header>
+    <section class="content">
+      {% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}{% for category, message in messages %}<div class="alert {{ category }}">{{ message }}</div>{% endfor %}{% endif %}{% endwith %}
+      {% block content %}{% endblock %}
+    </section>
+    <footer>© 2026 Cricket Analytics System <span>Built with Python · Flask · PostgreSQL</span></footer>
+  </main>
+</div>
+{% else %}{% block public_content %}{% endblock %}{% endif %}
+</body></html>

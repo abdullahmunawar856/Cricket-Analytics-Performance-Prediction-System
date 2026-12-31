@@ -1,0 +1,6 @@
+{% extends 'base.html' %}{% block heading %}{{ 'Edit Tournament' if editing else 'Add Tournament' }}{% endblock %}{% block content %}
+<div class="form-panel"><span class="eyebrow">TOURNAMENT</span><h2>{{ 'Update tournament' if editing else 'New tournament' }}</h2>
+<form method="post" class="stack-form"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><label>Tournament name</label><input name="name" value="{{ tournament.name if tournament else '' }}" placeholder="e.g. Inter-Department Cup" required>
+<label>Season / year (optional)</label><input name="season" value="{{ tournament.season if tournament and tournament.season else '' }}" placeholder="e.g. 2026">
+{% if not editing %}<label>Teams and players (optional)</label><textarea name="teams" rows="5" placeholder="One team per line:&#10;Pakistan: Babar Azam, Mohammad Rizwan&#10;My XI: Ali, Hamza, Usman"></textarea><small class="muted">Format: Team name, then a colon, then player names separated by commas. You can also add them later.</small>{% endif %}
+<div class="form-actions"><a class="btn light" href="{{ url_for('tournaments') }}">Cancel</a><button class="btn primary">{{ 'Update' if editing else 'Save tournament' }}</button></div></form></div>{% endblock %}
