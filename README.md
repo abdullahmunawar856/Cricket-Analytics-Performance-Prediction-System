@@ -1,58 +1,74 @@
 # Cricket Analytics & Performance Prediction System
 
-A Flask web application backed by PostgreSQL for managing cricket players and matches, viewing batting reports, and generating a transparent baseline performance estimate.
+A Flask and PostgreSQL web app for managing cricket players, matches and tournaments, and analysing player performance. It has a white "spatial UI" with floating glass-style panels.
+
+## Features
+
+- **Dashboard:** featured player banner, recent batting form chart, team roster, top run scorers and wicket takers, recent results, team form and tournaments
+- **Players:** squad cards grouped by role, search, add, edit, delete and CSV download
+- **Player profile:** batting and bowling figures, recent innings and photo upload (PNG/JPG, up to 3 MB); a default illustration is shown without a photo
+- **Compare:** two players side by side
+- **Best XI:** automatic suggestion from match records, or pick up to 11 players yourself
+- **Format filter:** on player profile, Compare and Best XI
+- **Matches:** T10/T20/ODI scorecards with automatic result and margin, and a Playing XI
+- **Tournaments:** squads of up to 15 players per team and a points table
+- **Stats and Reports:** batting and bowling records, strike rate, economy and team win/loss
+- **Prediction:** a simple baseline estimate (not a machine-learning model)
+- **Login:** single admin account with CSRF protection
+
+## Tech stack
+
+Python, Flask, PostgreSQL, Jinja templates, CSS and Chart.js (loaded from a CDN).
 
 ## Requirements
+
 - Python 3.10+
 - PostgreSQL 13+
 
 ## Setup (Windows)
-1. Install Python and PostgreSQL.
-2. Open pgAdmin or psql and create the database:
+
+1. Create the database in pgAdmin or psql:
    ```sql
    CREATE DATABASE cricket_analytics;
    ```
-3. Select the `cricket_analytics` database and run the contents of `schema.sql`.
-4. Open Command Prompt in this project folder and create a virtual environment:
+2. Open that database and run `schema.sql`.
+3. In the project folder:
    ```bat
    python -m venv venv
    venv\Scripts\activate
    pip install -r requirements.txt
    ```
-5. Copy `.env.example` to `.env` and enter your PostgreSQL port (5432 by default, some installs use 5433) and password. Set a new `SECRET_KEY` and admin password.
-6. Run:
+4. Create a file named `.env` in the project folder:
+   ```ini
+   SECRET_KEY=use-a-long-random-value
+   DB_HOST=localhost
+   DB_PORT=5432
+   DB_NAME=cricket_analytics
+   DB_USER=postgres
+   DB_PASSWORD=your_postgres_password
+   ADMIN_USER=admin
+   ADMIN_PASSWORD=choose_your_own_password
+   ```
+   Some PostgreSQL installs use port `5433`. There is no default admin password.
+5. Start the app:
    ```bat
    python app.py
    ```
-7. Open http://127.0.0.1:5000 and log in using `ADMIN_USER` and `ADMIN_PASSWORD` from `.env` (development defaults: `admin` / `admin123`).
-
-## Features
-- Admin login/logout with CSRF protection, safe post-login redirects, secure session-cookie settings, and show/hide password control
-- Dashboard summary cards and top-player report
-- Player CRUD (add, list/search, edit, delete)
-- Dashboard: latest result, KPI cards, top run scorers and wicket takers (bar charts), team form, "how matches are won" donut, and tournament leaders
-- Logout button in the top bar and sidebar
-- Match scorecards: runs, wickets and overs for both teams, batting order, format (T10/T20/ODI), venue. The winner and margin ("won by 4 runs" / "won by 6 wickets" / tie) are calculated automatically
-- Tournaments: create tournaments, attach matches to them (or leave as friendly), filter matches by tournament, and a points table per tournament (win = 2, tie = 1)
-- Tournament squads: add teams and their players inside a tournament (existing players are reused), remove players or teams, and the points table also lists teams with 0 matches
-- Edit and delete for batting and bowling records
-- Match edit, delete and "No result" matches
-- Stats page to add batting and bowling records. Pick an existing player or type a new one, and pick an existing match or create one with any two teams (strike rate calculated automatically)
-- Reports: batting, bowling (every bowler listed, with economy) and team win/loss record
-- Batting statistics report
-- Performance estimate using expected runs and available historical average
+6. Open http://127.0.0.1:5000 and sign in.
 
 ## Upgrading an existing database
-On startup the app runs `migration.sql` automatically (safe to run many times) to add the new scorecard columns. You can also run `migration.sql` manually in pgAdmin.
 
-## Important notes
-- The included sample figures are illustrative academic demo data, not verified live cricket statistics.
-- The prediction page currently uses a transparent baseline calculation, not a trained machine-learning model. A real predictive model requires a larger historical dataset and validation.
-- Change the demo credentials and generate a long random `SECRET_KEY` before any public deployment. Use HTTPS and set `COOKIE_SECURE=true` in production. The app includes CSRF protection for form submissions. Default credentials are for local development only.
+- The app applies `migration.sql` on startup.
+- Run `migration_playing_xi.sql` once in pgAdmin if the Playing XI table is missing.
+- The `best_xi_picks` table is created when the Best XI page is first opened.
 
+## Troubleshooting login
 
-## Playing XI and 15-player tournament squads
-For an existing database, run `migration_playing_xi.sql` once in pgAdmin Query Tool.
-When adding/editing a match, enter up to 11 names for each team's Playing XI. Tick
-"Mark these as demo / fake Playing XI" when using sample names. Tournament squads
-accept a maximum of 15 players per team; the interface shows the current squad count.
+- Check that `.env` is saved and contains `ADMIN_PASSWORD`, then restart the app.
+- Make sure only one copy of the app is running. Stop it with `Ctrl+C`.
+
+## Notes
+
+- Never commit `.env`.
+- Sample figures are demo data, not official cricket statistics.
+- This is set up for local use. Before putting it online, turn off debug mode, use a production server and HTTPS, and set `COOKIE_SECURE=true`.
