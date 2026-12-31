@@ -165,7 +165,6 @@ Academic Database System Project
 https://github.com/abdullahmunawar856/Cricket-Analytics-Performance-Prediction-System
 
 
-
 ## 📸 Project Screenshots
 
 ### 1. Admin Login
@@ -181,4 +180,7 @@ https://github.com/abdullahmunawar856/Cricket-Analytics-Performance-Prediction-S
 ![Results](screenshots/results.png)
 
 ### 5. Tournaments
-![Tournaments](screenshots/tournaments.png)
+![Tournaments](screenshots/tournament.png)
+
+
+
