@@ -1,0 +1,1 @@
+<label>Format</label><select name="format" onchange="this.form.submit()"><option value="">All formats</option>{% for f in formats %}<option {{ 'selected' if f == fmt }}>{{ f }}</option>{% endfor %}</select>

@@ -99,3 +99,68 @@ body{background:#04170f}
 footer{background:#04170f;border-color:#17432c;color:#789b83}
 @media(max-width:1100px){.stadium-kpis{grid-template-columns:repeat(2,1fr)}.lower-analytics{grid-template-columns:1fr}}
 @media(max-width:700px){.content{padding:15px 12px 25px}.stadium-heading{display:block;padding:19px;min-height:0}.stadium-heading h2{font-size:25px}.stadium-actions{margin-top:15px}.stadium-actions .btn{font-size:10px;padding:10px}.stadium-kpis{gap:8px}.stadium-kpi{padding:11px;min-height:90px;gap:8px}.stadium-kpi .kpi-art{width:34px;height:34px;font-size:18px}.stadium-kpi strong{font-size:20px}.stadium-kpi small{font-size:9px}.stadium-kpi em{font-size:8px}.main-analytics{grid-template-columns:1fr}.stadium-panel{padding:14px}.stadium-panel-head h3{font-size:15px}.match-score-row{gap:6px}.match-score-row b{font-size:10px}.match-score-row strong{font-size:11px}}
+
+/* ===== White spatial UI ===== */
+:root{--bg:#f7f9fc;--panel:rgba(255,255,255,.72);--line:#dfe6f0;--text:#162033;--muted:#56657a;--blue:#1769d2;
+--float:0 1px 2px rgba(30,55,100,.08),0 12px 24px -8px rgba(30,55,100,.14),0 32px 64px -24px rgba(30,55,100,.22);
+--lift:0 2px 4px rgba(30,55,100,.08),0 20px 34px -10px rgba(30,55,100,.2),0 48px 80px -28px rgba(30,55,100,.3)}
+body,.login-wrap{background:radial-gradient(circle at 12% 8%,#dcebff 0,transparent 34%),radial-gradient(circle at 92% 30%,#e9e2ff 0,transparent 30%),radial-gradient(circle at 55% 95%,#dbf5ee 0,transparent 36%),var(--bg);background-attachment:fixed;color:var(--text)}
+.main{background:none}
+.sidebar,.topbar,.stadium-panel,.panel,.form-panel,.login-card,.stadium-kpi,.dx-roster,.sq-card,.t-card,.team-box,.score-card,.match-card,.prediction-result{background:var(--panel);border:1px solid #fff;border-radius:24px;box-shadow:var(--float);backdrop-filter:blur(22px) saturate(1.4);color:var(--text)}
+.sidebar{inset:14px auto 14px 14px;width:222px;background:var(--panel)}
+.main{margin-left:250px;width:calc(100% - 250px)}
+.topbar{margin:14px 18px 0 0;height:74px;padding:0 24px}
+footer{background:none;border:0;color:var(--muted)}
+h1,h2,h3,td b,.brand,.brand small,.top-user,.stadium-panel-head h3,.player-info b,.stadium-kpi strong,.match-score-row b,.match-score-row strong,.team-form-line b,.insight-total,.insight-legend b,.legend b,.score-big,.dx-roster a,.t-card{color:var(--text)}
+p,td,th,.muted,.eyebrow,.stadium-panel .eyebrow,.nav-label,.player-info small,.bowler-line small,.player-value small,.stadium-kpi small,.match-meta,.match-date,.vs-label,.match-outcome,.team-form-line small,.insight-total small,.insight-legend span,.empty,.empty-state,.t-card small,.t-card .leader,.dx-roster small,.sq-card small,.table-sub,.filter-bar label,.stack-form label,.login-card label,.login-form label,.login-card>.muted,.login-foot,.login-caption,.match-result,.chip small,.versus small,.prediction-result small,.result-detail,.estimate small{color:var(--muted)}
+.dx-roster h3{color:var(--text)}
+.sidebar nav a,.sidebar-bottom>a{color:var(--muted);border-radius:14px}
+.sidebar nav a:hover,.sidebar nav a.active{background:#fff;color:var(--blue);box-shadow:var(--float)}
+.mini-stadium{background:rgba(255,255,255,.6);color:var(--text);box-shadow:inset 0 0 0 1px #fff}
+.mini-stadium em,.player-value b,.team-form-line strong,.match-score-row .match-winner b,.match-score-row .match-winner strong,.score,.estimate,.vs,.team-head b,.score-card h4,.new-team h4,.result-preview b,.team-win .score-big,.team-win b,.login-card .eyebrow,.password-toggle{color:#08754d}
+.actions a,.link,.stadium-panel-head a,.empty-state a,.t-card .leader b{color:var(--blue)}
+.danger{color:#b4232f!important}.bowler-meta strong{color:#6538a8}
+.stadium-panel-head h3,.dx-roster h3{border-color:var(--blue)}
+input,select,textarea,.login-form input,.new-box,.score-card,.team-box{background:rgba(255,255,255,.85);border:1px solid var(--line);color:var(--text)}
+.btn,.btn.dark,.btn.light,.season,.logout-btn{background:#fff;color:var(--text);border:1px solid #fff;border-radius:30px;box-shadow:var(--float)}
+.btn.primary{background:var(--blue);color:#fff}.logout-btn{color:#b4232f}
+.avatar,.pill,.pill.trophy,.format-chip,.chip,.player-rank,.rank,.match-icon,.team-badge,.result{background:#e9f0fb;color:var(--text);border:0}
+.chip button{background:#fff;color:var(--text)}
+.player-meter,.bowler-meter,.team-track,.bar-track{background:#e6ecf5;border:0}
+th,td,.player-line,.bowler-line,.stadium-match,.team-form-line,.insight-box,.leader,.match-result,.new-team,.login-foot,.result-detail{border-color:var(--line)}
+.alert.success{background:#e0f5eb;color:#08754d}.alert.error{background:#fde8ea;color:#b4232f}.notice{background:#fff8e6;color:#6b5200;border-color:#f0dfa8}
+.dx-hero{background:linear-gradient(120deg,rgba(255,255,255,.92),rgba(225,238,255,.8));border:1px solid #fff;border-radius:28px;box-shadow:var(--lift);backdrop-filter:blur(22px)}
+.dx-hero dt{color:var(--muted)}
+.dx-hero dl>div{background:#fff;border-radius:16px;padding:10px 14px;box-shadow:var(--float)}
+.dx-photo,.player-avatar,.dx-roster .player-avatar{background:linear-gradient(145deg,#fff,#d9e8ff);color:var(--blue);border:1px solid #fff;box-shadow:var(--float)}
+.dx-roster a:hover,.dx-roster a.on{background:#fff;box-shadow:var(--float)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){.stadium-kpi,.sq-card,.t-card{transition:transform .2s,box-shadow .2s}.stadium-kpi:hover,.sq-card:hover,.t-card:hover{transform:translateY(-6px);box-shadow:var(--lift)}}
+.dx{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:18px;align-items:start}
+.dx-main{display:grid;gap:14px;min-width:0}.dx-main>section{margin:0}
+.dx-bar{display:flex;gap:9px;flex-wrap:wrap}
+.dx-hero{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:22px;border-radius:16px;background:linear-gradient(110deg,#2aa0ee,#1556b0)}
+.dx-name{flex:1;min-width:150px}.dx-name h2{margin:0;font-size:30px;font-weight:500}.dx-name p{margin:4px 0 0}
+.dx-hero dl{display:grid;grid-template-columns:repeat(3,auto);gap:12px 26px;margin:0}.dx-hero dd{margin:0;font-size:18px;font-weight:700}.dx-hero dt{font-size:11px;color:#d5eaff}
+.dx-photo{position:relative;width:88px;height:104px;flex-shrink:0;display:grid;place-items:center;font-size:34px;font-weight:800;border-radius:14px;background:#ffffff1f;overflow:hidden}
+.dx-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.dx-chart{height:250px;position:relative}
+.dx-roster{border-radius:14px;padding:16px;max-height:900px;overflow-y:auto}.dx-roster h3{margin:0 0 12px;font-size:14px;color:#f4c14f}
+.dx-roster a{display:flex;gap:10px;align-items:center;padding:8px;border-radius:10px;color:var(--text);text-decoration:none}.dx-roster a.on,.dx-roster a:hover{background:#26344e}
+.dx-roster b,.dx-roster small{display:block;font-size:12px}.dx-roster small{color:var(--muted);font-size:10px}
+.dx-roster .player-avatar,.player-avatar{background:#2492e6;border:0}
+.sq-title{font-size:17px;margin:22px 0 10px}
+.sq-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.sq-card{display:flex;justify-content:space-between;gap:10px;padding:14px}
+.sq-card b,.sq-card small{display:block}.sq-card b{font-size:15px}.sq-card small{color:var(--muted);margin-top:4px}.sq-card .actions{margin-top:8px}.sq-card form{display:inline}
+@media(max-width:1100px){.dx{grid-template-columns:1fr}.dx-roster{max-height:320px}}
+
+.dx-roster{background:var(--panel);border-radius:24px}.sq-card{background:var(--panel);border-radius:24px}
+.dx-roster a.on,.dx-roster a:hover{background:#fff}.dx-name h2,.dx-name p{color:var(--text)}
+@media(max-width:700px){.sidebar{inset:8px auto 8px 6px;width:56px;border-radius:18px}.main{margin-left:66px;width:calc(100% - 66px)}.topbar{margin:8px 8px 0 0;height:auto}}
+.dx-hero{background:linear-gradient(120deg,rgba(255,255,255,.94),rgba(220,235,255,.85))}
+.dx-photo,.player-avatar,.dx-roster .player-avatar{background:linear-gradient(145deg,#fff,#d9e8ff);color:#1769d2;border:1px solid #fff}
+.dx-roster h3{color:var(--text)}
+.dx-hero dt{color:var(--muted)}
+a.sq-card{text-decoration:none;color:var(--text)}.sidebar{overflow-y:auto}
+.xi-pick{margin-top:20px}.xi-pick label{display:flex;gap:10px;align-items:center;padding:10px;background:#fff;border-radius:14px;cursor:pointer}.xi-pick label input{width:18px;height:18px;flex-shrink:0}.xi-pick label small{display:block;color:var(--muted)}.xi-pick .sq-grid{margin:14px 0}
+.login-card h1{color:#0b3d91}

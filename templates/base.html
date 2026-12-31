@@ -21,6 +21,8 @@
       <a class="{{ 'active' if request.endpoint == 'stats' else '' }}" href="{{ url_for('stats') }}">▥ <span>Stats</span></a>
       <a class="{{ 'active' if request.endpoint == 'prediction' else '' }}" href="{{ url_for('prediction') }}">⌁ <span>Prediction</span></a>
       <a class="{{ 'active' if request.endpoint == 'reports' else '' }}" href="{{ url_for('reports') }}">▤ <span>Reports</span></a>
+      <a class="{{ 'active' if request.endpoint == 'compare' }}" href="{{ url_for('compare') }}">⇄ <span>Compare</span></a>
+      <a class="{{ 'active' if request.endpoint == 'best_xi' }}" href="{{ url_for('best_xi') }}">★ <span>Best XI</span></a>
     </nav>
     <div class="sidebar-bottom"><div class="mini-stadium">ANALYSE.<br>PREDICT.<br><em>WIN.</em></div><a href="{{ url_for('logout') }}">↪ <span>Logout</span></a></div>
   </aside>

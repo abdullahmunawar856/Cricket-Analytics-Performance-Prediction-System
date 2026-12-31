@@ -9,7 +9,7 @@ from urllib.parse import urlparse
 import psycopg2
 from psycopg2.extras import RealDictCursor
 from dotenv import load_dotenv
-load_dotenv()
+load_dotenv(override=True)
 
 app = Flask(__name__)
 app.secret_key = os.getenv('SECRET_KEY', 'change-this-secret-key')
@@ -235,7 +235,7 @@ def login():
         username = request.form.get('username', '').strip()
         password = request.form.get('password', '')
         # Credentials are configured in .env; replace demo defaults before deployment.
-        if username == os.getenv('ADMIN_USER', 'admin') and password == os.getenv('ADMIN_PASSWORD', 'admin123'):
+        if username == os.getenv('ADMIN_USER', 'admin') and os.getenv('ADMIN_PASSWORD') and password == os.getenv('ADMIN_PASSWORD'):
             session.clear()
             session['admin'] = True
             session.permanent = True
@@ -312,7 +312,23 @@ def dashboard():
     for t in tournaments_list:
         table = query(STANDINGS_SQL, (t['id'], t['id'], t['id']))
         t['leader'] = table[0] if table and table[0]['played'] else None
-    return render_template('dashboard.html', stats=stats, top_batters=top_batters, top_bowlers=top_bowlers,
+    roster = query('SELECT id, name, role, country FROM players ORDER BY name')
+    pid = request.args.get('player', type=int) or (top_batters[0]['id'] if top_batters else (roster[0]['id'] if roster else None))
+    featured, form = None, []
+    if pid:
+        featured = query('''SELECT p.*,
+            (SELECT COUNT(DISTINCT match_id) FROM (SELECT match_id FROM batting_stats WHERE player_id=p.id
+                UNION SELECT match_id FROM bowling_stats WHERE player_id=p.id) x) AS matches,
+            (SELECT COALESCE(SUM(runs),0) FROM batting_stats WHERE player_id=p.id) AS runs,
+            (SELECT COALESCE(MAX(runs),0) FROM batting_stats WHERE player_id=p.id) AS highest,
+            (SELECT ROUND(SUM(runs)*100.0/NULLIF(SUM(balls_faced),0),1) FROM batting_stats WHERE player_id=p.id) AS sr,
+            (SELECT COALESCE(SUM(wickets),0) FROM bowling_stats WHERE player_id=p.id) AS wickets
+            FROM players p WHERE p.id=%s''', (pid,), one=True)
+        form = query('''SELECT b.runs, m.match_date FROM batting_stats b LEFT JOIN matches m ON m.id=b.match_id
+            WHERE b.player_id=%s ORDER BY m.match_date DESC NULLS LAST, b.id DESC LIMIT 10''', (pid,))[::-1]
+    return render_template('dashboard.html', roster=roster, featured=featured,
+                           chart_labels=[str(r['match_date'] or 'No date') for r in form],
+                           chart_runs=[r['runs'] for r in form], stats=stats, top_batters=top_batters, top_bowlers=top_bowlers,
                            recent_matches=recent_matches, latest=latest, team_form=team_form, split=split,
                            tournaments=tournaments_list, greeting=greeting())
 
@@ -887,6 +903,9 @@ def reports():
 
 
 ensure_schema()
+
+from features import register
+register(app, query, login_required)
 
 if __name__ == '__main__':
     app.run(debug=True)

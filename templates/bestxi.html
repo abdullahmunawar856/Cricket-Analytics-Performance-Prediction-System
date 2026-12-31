@@ -1,0 +1,18 @@
+{% extends 'base.html' %}{% block heading %}Best XI{% endblock %}{% block content %}
+<form class="filter-bar">{% include '_format.html' %}</form>
+<p class="muted">{{ 'Aap ki chuni hui team.' if manual else 'Auto suggestion: match record wale players.' }} {{ team|length }}/11</p>
+<div class="sq-grid">{% for p, score in team %}<a class="sq-card" href="{{ url_for('profile', player_id=p.id) }}"><div><b>{{ loop.index }}. {{ p.name }}</b><small>{{ p.role }}</small><small>{{ 'Score %s' % score if p.matches else 'No match record yet' }}</small></div><span class="dx-photo"><img src="{{ url_for('static', filename='players/%d.png' % p.id) }}" alt="" onerror="this.onerror=null;this.src='{{ url_for('static', filename='avatars/%d.svg' % (p.id % 6)) }}'"></span></a>{% else %}<p class="empty-state">Neeche se players chunein.</p>{% endfor %}</div>
+<form method="post" action="{{ url_for('best_xi', format=fmt) }}" class="panel xi-pick"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<h3>Apni team chunein (<span id="count">{{ picked|length }}</span>/11)</h3>
+<div class="sq-grid">{% for p in players %}<label><input type="checkbox" name="player" value="{{ p.id }}" {{ 'checked' if p.id in picked }}> <span>{{ p.name }} <small>{{ p.role }}</small></span></label>{% endfor %}</div>
+<button class="btn primary">Save team</button> <button class="btn dark" name="action" value="auto">Auto suggestion</button> <a class="link" href="{{ url_for('player_form') }}">＋ Naya player</a></form>
+<script>
+const boxes = [...document.querySelectorAll('.xi-pick input[type=checkbox]')];
+function limit() {
+  const n = boxes.filter(b => b.checked).length;
+  document.getElementById('count').textContent = n;
+  boxes.forEach(b => b.disabled = !b.checked && n >= 11);
+}
+boxes.forEach(b => b.addEventListener('change', limit));
+limit();
+</script>{% endblock %}

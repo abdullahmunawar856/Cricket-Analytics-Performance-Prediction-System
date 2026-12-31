@@ -1,16 +1,14 @@
 {% extends 'base.html' %}{% block heading %}Cricket Analytics Dashboard{% endblock %}{% block content %}
-<section class="stadium-heading">
-  <div><span class="eyebrow">WELCOME BACK · {{ greeting|upper }}</span><h2>Explore. Analyze. <em>Predict.</em></h2><p>Your cricket performance, all in one place.</p></div>
-  <div class="stadium-actions"><a class="btn primary" href="{{ url_for('match_form') }}">＋ Record match</a><a class="btn dark" href="{{ url_for('stats') }}">＋ Add player stats</a></div>
+<div class="dx"><div class="dx-main">
+<div class="dx-bar"><a class="btn primary" href="{{ url_for('match_form') }}">＋ Record match</a><a class="btn dark" href="{{ url_for('stats') }}">＋ Add player stats</a></div>
+{% if featured %}<section class="dx-hero">
+  <span class="dx-photo">{{ featured.name[:1]|upper }}<img src="{{ url_for('static', filename='players/%d.png' % featured.id) }}" alt="" onerror="this.onerror=null;this.src='{{ url_for('static', filename='avatars/%d.svg' % (featured.id % 6)) }}'"></span>
+  <div class="dx-name"><h2>{{ featured.name }}</h2><p>{{ featured.role }}, {{ featured.country }}</p></div>
+  <dl>{% for label, value in [('Matches', featured.matches), ('Total runs', featured.runs), ('Highest', featured.highest), ('Strike rate', featured.sr or '—'), ('Wickets', featured.wickets)] %}<div><dd>{{ value }}</dd><dt>{{ label }}</dt></div>{% endfor %}</dl>
 </section>
-
-<section class="stadium-kpis">
-  <article class="stadium-kpi kpi-match"><span class="kpi-art">🏆</span><div><small>Total Matches</small><strong>{{ stats.matches }}</strong><em>Matches recorded</em></div></article>
-  <article class="stadium-kpi kpi-runs"><span class="kpi-art">🏏</span><div><small>Total Runs</small><strong>{{ '{:,}'.format(stats.runs) }}</strong><em>Across all scorecards</em></div></article>
-  <article class="stadium-kpi kpi-wickets"><span class="kpi-art">🎯</span><div><small>Total Wickets</small><strong>{{ '{:,}'.format(stats.wickets) }}</strong><em>Bowling impact</em></div></article>
-  <article class="stadium-kpi kpi-players"><span class="kpi-art">👥</span><div><small>Players</small><strong>{{ stats.players }}</strong><em>In your database</em></div></article>
-</section>
-
+<section class="stadium-panel"><div class="stadium-panel-head"><h3>Recent batting form</h3></div>
+{% if chart_runs %}<div class="dx-chart"><canvas id="formChart"></canvas></div>{% else %}<p class="empty-state">No batting records for this player yet.</p>{% endif %}</section>{% endif %}
+<section class="stadium-kpis">{% for label, value in [('Matches', stats.matches), ('Runs', '{:,}'.format(stats.runs)), ('Wickets', stats.wickets), ('Players', stats.players)] %}<article class="stadium-kpi"><div><small>{{ label }}</small><strong>{{ value }}</strong></div></article>{% endfor %}</section>
 <section class="stadium-grid main-analytics">
   <article class="stadium-panel players-panel">
     <div class="stadium-panel-head"><div><span class="eyebrow">PERFORMANCE LEADERS</span><h3>Top Run Scorers</h3></div><a href="{{ url_for('reports') }}">Full report ↗</a></div>
@@ -47,4 +45,12 @@
   <div class="stadium-panel-head"><div><span class="eyebrow">COMPETITIONS</span><h3>Tournament Overview</h3></div><a href="{{ url_for('tournaments') }}">View tournaments ↗</a></div>
   <div class="t-grid">{% for t in tournaments %}<a class="t-card" href="{{ url_for('tournament_detail', tournament_id=t.id) }}"><span class="pill trophy">{{ t.season or 'Open' }}</span><b>🏅 {{ t.name }}</b><small>{{ t.teams }} teams · {{ t.matches }} matches</small>{% if t.leader %}<span class="leader">Leading: <b>{{ t.leader.team }}</b> · {{ t.leader.points }} pts</span>{% else %}<span class="leader muted">Standings will appear as results are recorded</span>{% endif %}</a>{% else %}<p class="empty-state">No tournaments created yet. <a href="{{ url_for('tournament_form') }}">Create a tournament →</a></p>{% endfor %}</div>
 </section>
+</div>
+<aside class="dx-roster"><h3>Team roster</h3>{% for p in roster %}<a href="{{ url_for('dashboard', player=p.id) }}" class="{{ 'on' if featured and featured.id == p.id }}"><span class="player-avatar">{{ p.name[:1]|upper }}</span><span><b>{{ p.name }}</b><small>{{ p.role }}</small></span></a>{% else %}<p class="empty-state">No players yet. <a href="{{ url_for('player_form') }}">Add a player</a></p>{% endfor %}</aside></div>
+{% if chart_runs %}<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script>
+if (window.Chart) new Chart(document.getElementById('formChart'), {type:'line',
+  data:{labels:{{ chart_labels|tojson }}, datasets:[{label:'Runs', data:{{ chart_runs|tojson }}, borderColor:'#1769d2', backgroundColor:'rgba(56,168,245,.18)', fill:true, pointRadius:4}]},
+  options:{maintainAspectRatio:false, plugins:{legend:{display:false}}, scales:{x:{ticks:{color:'#56657a'},grid:{color:'rgba(40,70,120,.12)'}}, y:{beginAtZero:true,ticks:{color:'#56657a'},grid:{color:'rgba(40,70,120,.12)'}}}}});
+</script>{% endif %}
 {% endblock %}
