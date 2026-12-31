@@ -168,19 +168,18 @@ https://github.com/abdullahmunawar856/Cricket-Analytics-Performance-Prediction-S
 ## 📸 Project Screenshots
 
 ### 1. Admin Login
-![Admin Login](screenshots/admin_login.png)
+![Admin Login](screenshots/admin_login.png.png)
 
 ### 2. Dashboard
-![Dashboard](screenshots/dashboard.png)
+![Dashboard](screenshots/dashboard.png.png)
 
 ### 3. Matches
-![Matches](screenshots/matches.png)
+![Matches](screenshots/matches.png.png)
 
 ### 4. Results
-![Results](screenshots/results.png)
+![Results](screenshots/results.png.png)
 
 ### 5. Tournaments
-![Tournaments](screenshots/tournament.png)
-
+![Tournaments](screenshots/tournament.png.png)
 
 
