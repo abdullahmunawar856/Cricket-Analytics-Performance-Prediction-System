@@ -10,20 +10,26 @@ It includes an admin dashboard, player management, match scorecards, tournament 
 
 ## 📸 Project Screenshots
 
-### 1. Admin Login
-![Admin Login](screenshots/admin_login.png.png)
+### 1. Dashboard
+![Dashboard](screenshots/dashboard.png)
 
-### 2. Dashboard
-![Dashboard](screenshots/dashboard.png.png)
+### 2. Players
+![Players](screenshots/players.png)
 
 ### 3. Matches
-![Matches](screenshots/matches.png.png)
+![Matches](screenshots/matches.png)
 
-### 4. Results
-![Results](screenshots/results.png.png)
+### 4. Tournaments
+![Tournaments](screenshots/tournaments.png)
 
-### 5. Tournaments
-![Tournaments](screenshots/tournament.png.png)
+### 5. Stats
+![Stats](screenshots/stats.png)
+
+### 6. Prediction
+![Prediction](screenshots/prediction.png)
+
+### 7. Reports
+![Reports](screenshots/reports.png)
 
 ## ✨ Key Features
 
@@ -147,12 +153,12 @@ Create a `.env` file in the project folder:
 ```ini
 SECRET_KEY=use-a-long-random-value
 DB_HOST=localhost
-DB_PORT=5433
+DB_PORT=5432
 DB_NAME=cricket_analytics
 DB_USER=postgres
 DB_PASSWORD=your_postgres_password
 ADMIN_USER=admin
-ADMIN_PASSWORD=Cricket@2026
+ADMIN_PASSWORD=choose_your_own_password
 ```
 
 Some PostgreSQL installations use port `5433`. There is no default admin password.
